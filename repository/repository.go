@@ -9,7 +9,7 @@ import (
 type UserRepository interface{
 	Save(ctx context.Context,tx *sql.Tx,User domain.Users) domain.Users
 	Update(ctx context.Context, tx *sql.Tx,User domain.Users) domain.Users
-	Delete(ctx context.Context, tx *sql.Tx, User domain.Users) 
+	Delete(ctx context.Context, tx *sql.Tx, UserId int64) 
 	FindById(ctx context.Context, tx *sql.Tx, UserId int64) (domain.Users,error)
 	FindAll(ctx context.Context, tx *sql.Tx) []domain.Users
 }

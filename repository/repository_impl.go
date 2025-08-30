@@ -36,9 +36,9 @@ func (repository *UserRepositoryImpl) Update(ctx context.Context,tx *sql.Tx,User
 	return User
 }
 
-func (repository *UserRepositoryImpl) Delete(ctx context.Context, tx *sql.Tx, User domain.Users){
+func (repository *UserRepositoryImpl) Delete(ctx context.Context, tx *sql.Tx, UserId int64){
 	SQL := "delete users where id = ?"
-	_,err := tx.ExecContext(ctx,SQL,User.Id)
+	_,err := tx.ExecContext(ctx,SQL,UserId)
 	if err != nil{
 		panic(err)
 	}

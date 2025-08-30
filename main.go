@@ -2,15 +2,16 @@ package main
 
 import (
     "log"
-    "github.com/gofiber/fiber/v2"
+    "ArthaFreestyle/go-fiber/injector"
+    "ArthaFreestyle/go-fiber/app"
+
 )
 
 func main() {
-    app := fiber.New()
 
-    app.Get("/", func (c *fiber.Ctx) error {
-        return c.SendString("Hello, World!")
-    })
+    UserController := injector.InitializedService()
+
+    app := app.NewRouter(UserController)
 
     log.Fatal(app.Listen(":3000"))
 }

@@ -14,12 +14,13 @@ func NewUsersRepository() UserRepository{
 }
 
 func (repository *UserRepositoryImpl) Save(ctx context.Context,tx *sql.Tx,User domain.Users) (domain.Users) {
-	SQL := "insert into users(username) values (?)"
-	result,err := tx.ExecContext(ctx,SQL,User.Username)
+	SQL := "insert into users(username) values ($1) returning id"
+	var LastInsertId int64
+	err := tx.QueryRowContext(ctx,SQL,User.Username).Scan(&LastInsertId)
 	if err != nil{
 		panic(err)
 	}
-	Id,err := result.LastInsertId()
+	Id := LastInsertId
 	if err != nil{
 		panic(err)
 	}
@@ -28,7 +29,7 @@ func (repository *UserRepositoryImpl) Save(ctx context.Context,tx *sql.Tx,User d
 }
 
 func (repository *UserRepositoryImpl) Update(ctx context.Context,tx *sql.Tx,User domain.Users) (domain.Users){
-	SQL := "update users set username = ? where id = ?"
+	SQL := "update users set username = $1 where id = $2"
 	_,err := tx.ExecContext(ctx,SQL,User.Username,User.Id)
 	if err != nil{
 		panic(err)
@@ -37,7 +38,7 @@ func (repository *UserRepositoryImpl) Update(ctx context.Context,tx *sql.Tx,User
 }
 
 func (repository *UserRepositoryImpl) Delete(ctx context.Context, tx *sql.Tx, UserId int64){
-	SQL := "delete users where id = ?"
+	SQL := "delete from users where id = $1"
 	_,err := tx.ExecContext(ctx,SQL,UserId)
 	if err != nil{
 		panic(err)
@@ -45,7 +46,7 @@ func (repository *UserRepositoryImpl) Delete(ctx context.Context, tx *sql.Tx, Us
 }
 
 func (repository *UserRepositoryImpl) FindById(ctx context.Context, tx *sql.Tx, UserId int64)(domain.Users,error){
-	SQL := "select users where id ?"
+	SQL := "select * from users where id = $1"
 	rows,err := tx.QueryContext(ctx,SQL,UserId)
 	if err != nil {
 		panic(err)

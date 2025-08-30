@@ -3,11 +3,17 @@ package app
 import (
 	"database/sql"
 	"time"
-	_ "github.com/go-sql-driver/mysql"
+	"github.com/joho/godotenv"
+	_ "github.com/jackc/pgx/v5/stdlib"
+	"os"
 )
 
 func NewDB() *sql.DB{
-	db,err := sql.Open("mysql","root@tcp(localhost:3306)/go_fiber")
+	err := godotenv.Load()
+	if err != nil {
+		panic(err)
+	}
+	db,err := sql.Open("pgx",os.Getenv("DATABASE"))
 	if err != nil{
 		panic(err)
 	}

@@ -21,9 +21,6 @@ func (repository *UserRepositoryImpl) Save(ctx context.Context,tx *sql.Tx,User d
 		panic(err)
 	}
 	Id := LastInsertId
-	if err != nil{
-		panic(err)
-	}
 	User.Id = Id
 	return User
 }

@@ -6,7 +6,9 @@ import (
 )
 
 func NewRouter(UserController controller.UserController) *fiber.App{
-	app := fiber.New()
+	app := fiber.New(fiber.Config{
+        Prefork: true,
+    })
 
 	app.Post("/users",UserController.Create)
 	app.Put("/users/:id",UserController.Update)

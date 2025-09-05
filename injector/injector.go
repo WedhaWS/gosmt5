@@ -4,10 +4,10 @@
 package injector
 
 import (
-	"ArthaFreestyle/go-fiber/app"
-	"ArthaFreestyle/go-fiber/controller"
-	"ArthaFreestyle/go-fiber/repository"
-	"ArthaFreestyle/go-fiber/service"
+	"WedhaWS/go-fiber/app"
+	"WedhaWS/go-fiber/controller"
+	"WedhaWS/go-fiber/repository"
+	"WedhaWS/go-fiber/service"
 
 	"github.com/go-playground/validator"
 	"github.com/google/wire"

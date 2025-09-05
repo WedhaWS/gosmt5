@@ -1,7 +1,7 @@
 package repository
 
 import (
-	"ArthaFreestyle/go-fiber/model/domain"
+	"WedhaWS/go-fiber/model/domain"
 	"context"
 	"database/sql"
 	"errors"

@@ -1,8 +1,8 @@
 package controller
 
 import (
-	"ArthaFreestyle/go-fiber/model/web"
-	"ArthaFreestyle/go-fiber/service"
+	"WedhaWS/go-fiber/model/web"
+	"WedhaWS/go-fiber/service"
 	"context"
 	"strconv"
 

@@ -1,8 +1,8 @@
 package helper
 
 import(
-	"ArthaFreestyle/go-fiber/model/domain"
-	"ArthaFreestyle/go-fiber/model/web"
+	"WedhaWS/go-fiber/model/domain"
+	"WedhaWS/go-fiber/model/web"
 )
 
 func ToUserResponse(user domain.Users) web.UserResponse{

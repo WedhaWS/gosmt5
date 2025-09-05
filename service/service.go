@@ -1,7 +1,7 @@
 package service
 
 import (
-	"ArthaFreestyle/go-fiber/model/web"
+	"WedhaWS/go-fiber/model/web"
 	"context"
 )
 

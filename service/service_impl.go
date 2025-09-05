@@ -1,13 +1,13 @@
 package service
 
 import (
-	"ArthaFreestyle/go-fiber/repository"
+	"WedhaWS/go-fiber/repository"
 	"database/sql"
 	"github.com/go-playground/validator"
 	"context"
-	"ArthaFreestyle/go-fiber/model/web"
-	"ArthaFreestyle/go-fiber/helper"
-	"ArthaFreestyle/go-fiber/model/domain"
+	"WedhaWS/go-fiber/model/web"
+	"WedhaWS/go-fiber/helper"
+	"WedhaWS/go-fiber/model/domain"
 )
 
 type UserServiceImpl struct{

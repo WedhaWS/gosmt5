@@ -1,7 +1,7 @@
 package app
 
 import (
-	"ArthaFreestyle/go-fiber/controller"
+	"WedhaWS/go-fiber/controller"
 	"github.com/gofiber/fiber/v2"
 )
 

@@ -1,4 +1,4 @@
-module ArthaFreestyle/go-fiber
+module WedhaWS/go-fiber
 
 go 1.24.0
 

@@ -2,8 +2,8 @@ package main
 
 import (
     "log"
-    "ArthaFreestyle/go-fiber/injector"
-    "ArthaFreestyle/go-fiber/app"
+    "WedhaWS/go-fiber/injector"
+    "WedhaWS/go-fiber/app"
 
 )
 
